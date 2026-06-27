@@ -1,0 +1,173 @@
+employee_id,department,role,location,hire_date,exit_date,exit_reason,status,gross_salary_eur,time_to_hire_days,job_opening_date,onboarding_complete,onboarding_tasks_done,onboarding_tasks_total
+EMP1001,Operations,Shift Supervisor,Tartu,2021-04-01,2022-04-11,Resignation,Exited,1763,13,2021-03-19,True,5,5
+EMP1002,Operations,Shift Supervisor,Tallinn,2020-12-22,2021-09-29,Redundancy,Exited,2064,85,2020-09-28,True,5,5
+EMP1003,Operations,Route Planner,Riga,2020-04-18,,,Active,1607,81,2020-01-28,True,5,5
+EMP1004,Operations,Warehouse Operator,Riga,2022-06-21,,,Active,2406,67,2022-04-15,True,5,5
+EMP1005,Operations,Route Planner,Marupe,2024-09-27,2025-12-05,Resignation,Exited,1769,53,2024-08-05,False,0,5
+EMP1006,Operations,Route Planner,Vilnius,2024-01-10,,,Active,2436,54,2023-11-17,False,4,5
+EMP1007,Operations,Shift Supervisor,Vilnius,2021-05-26,,,Active,1361,58,2021-03-29,True,5,5
+EMP1008,Operations,Warehouse Operator,Riga,2024-01-21,,,Active,1593,83,2023-10-30,False,2,5
+EMP1009,Operations,Logistics Coordinator,Tartu,2020-11-22,,,Active,1406,39,2020-10-14,True,5,5
+EMP1010,Operations,Courier,Riga,2021-10-28,2023-07-26,Redundancy,Exited,1927,57,2021-09-01,True,5,5
+EMP1011,Operations,Shift Supervisor,Riga,2021-12-01,2024-04-16,Resignation,Exited,1701,78,2021-09-14,True,5,5
+EMP1012,Operations,Route Planner,Tallinn,2022-06-18,2022-11-20,Resignation,Exited,1314,51,2022-04-28,True,5,5
+EMP1013,Operations,Logistics Coordinator,Tallinn,2023-01-01,,,Active,1632,18,2022-12-14,True,5,5
+EMP1014,Operations,Warehouse Operator,Riga,2022-05-20,,,Active,2010,73,2022-03-08,True,5,5
+EMP1015,Operations,Shift Supervisor,Vilnius,2022-12-20,,,Active,1705,27,2022-11-23,True,5,5
+EMP1016,Operations,Warehouse Operator,Riga,2024-10-20,,,Active,2017,84,2024-07-28,True,5,5
+EMP1017,Operations,Warehouse Operator,Riga,2025-09-18,,,Active,1386,73,2025-07-07,True,5,5
+EMP1018,Operations,Route Planner,Tallinn,2021-10-17,2024-03-06,Resignation,Exited,2421,64,2021-08-14,True,5,5
+EMP1019,Operations,Courier,Vilnius,2025-12-07,,,Active,2333,42,2025-10-26,False,4,5
+EMP1020,Operations,Courier,Riga,2022-12-28,,,Active,1428,53,2022-11-05,True,5,5
+EMP1021,Operations,Logistics Coordinator,Tallinn,2022-12-14,,,Active,1565,74,2022-10-01,True,5,5
+EMP1022,Operations,Shift Supervisor,Tallinn,2025-09-10,,,Active,1607,87,2025-06-15,True,5,5
+EMP1023,Operations,Logistics Coordinator,Riga,2025-12-12,,,Active,2426,10,2025-12-02,False,2,5
+EMP1024,Operations,Courier,Vilnius,2022-09-07,,,Active,1693,17,2022-08-21,True,5,5
+EMP1025,Operations,Route Planner,Riga,2025-06-13,,,Active,2290,18,2025-05-26,True,5,5
+EMP1026,Operations,Warehouse Operator,Riga,2026-03-01,,,Active,1742,31,2026-01-29,True,5,5
+EMP1027,Operations,Logistics Coordinator,Marupe,2026-01-17,,,Active,1838,35,2025-12-13,True,5,5
+EMP1028,Operations,Courier,Marupe,2024-11-29,2025-06-22,Relocation,Exited,2124,76,2024-09-14,False,4,5
+EMP1029,Operations,Courier,Riga,2026-03-18,,,Active,2405,39,2026-02-07,True,5,5
+EMP1030,Operations,Warehouse Operator,Riga,2022-07-26,,,Active,1264,18,2022-07-08,True,5,5
+EMP1031,Operations,Shift Supervisor,Vilnius,2023-02-14,,,Active,1638,72,2022-12-04,True,5,5
+EMP1032,Operations,Courier,Tallinn,2025-04-20,,,Active,2168,41,2025-03-10,True,5,5
+EMP1033,Operations,Courier,Riga,2024-10-31,,,Active,2067,55,2024-09-06,True,5,5
+EMP1034,Operations,Courier,Tallinn,2021-02-07,,,Active,2024,17,2021-01-21,True,5,5
+EMP1035,Operations,Warehouse Operator,Riga,2022-10-15,,,Active,1589,34,2022-09-11,True,5,5
+EMP1036,Operations,Shift Supervisor,Marupe,2023-02-14,,,Active,1711,69,2022-12-07,True,5,5
+EMP1037,Operations,Warehouse Operator,Riga,2021-02-05,,,Active,2307,16,2021-01-20,True,5,5
+EMP1038,Operations,Courier,Vilnius,2021-11-12,,,Active,2194,62,2021-09-11,True,5,5
+EMP1039,Operations,Route Planner,Riga,2021-11-05,,,Active,1204,58,2021-09-08,True,5,5
+EMP1040,Operations,Warehouse Operator,Tallinn,2023-03-14,,,Active,2338,64,2023-01-09,True,5,5
+EMP1041,Operations,Logistics Coordinator,Tallinn,2023-04-30,,,Active,1319,37,2023-03-24,True,5,5
+EMP1042,Operations,Shift Supervisor,Riga,2020-08-22,,,Active,2396,16,2020-08-06,True,5,5
+EMP1043,Operations,Courier,Vilnius,2021-10-06,2023-01-19,Relocation,Exited,2240,17,2021-09-19,False,1,5
+EMP1044,Operations,Route Planner,Marupe,2024-07-11,2024-11-18,Performance,Exited,2366,25,2024-06-16,True,5,5
+EMP1045,Operations,Logistics Coordinator,Tallinn,2026-05-04,,,Active,1847,76,2026-02-17,True,5,5
+EMP1046,Operations,Courier,Riga,2022-09-04,2024-08-08,Performance,Exited,2010,43,2022-07-23,True,5,5
+EMP1047,Operations,Courier,Riga,2020-02-08,,,Active,2472,68,2019-12-02,True,5,5
+EMP1048,Operations,Courier,Riga,2026-01-11,,,Active,2236,37,2025-12-05,True,5,5
+EMP1049,Operations,Shift Supervisor,Tallinn,2022-09-27,2026-01-11,Resignation,Exited,1783,57,2022-08-01,True,5,5
+EMP1050,Operations,Warehouse Operator,Riga,2025-12-06,,,Active,2335,11,2025-11-25,True,5,5
+EMP1051,Operations,Logistics Coordinator,Marupe,2022-12-19,,,Active,1419,24,2022-11-25,True,5,5
+EMP1052,Operations,Shift Supervisor,Tallinn,2022-05-12,,,Active,1616,53,2022-03-20,True,5,5
+EMP1053,Operations,Logistics Coordinator,Riga,2025-06-24,,,Active,1304,42,2025-05-13,True,5,5
+EMP1054,Operations,Logistics Coordinator,Tallinn,2020-06-29,,,Active,1883,10,2020-06-19,True,5,5
+EMP1055,Operations,Courier,Riga,2021-10-23,,,Active,2329,66,2021-08-18,True,5,5
+EMP1056,Operations,Warehouse Operator,Riga,2020-11-04,2023-02-28,Redundancy,Exited,2317,29,2020-10-06,True,5,5
+EMP1057,Operations,Courier,Tartu,2024-10-26,,,Active,1285,26,2024-09-30,True,5,5
+EMP1058,Operations,Shift Supervisor,Vilnius,2024-01-05,,,Active,1711,36,2023-11-30,True,5,5
+EMP1059,Operations,Warehouse Operator,Riga,2024-07-22,,,Active,1516,89,2024-04-24,True,5,5
+EMP1060,Operations,Route Planner,Marupe,2021-12-26,2024-02-04,Resignation,Exited,1250,62,2021-10-25,True,5,5
+EMP1061,Operations,Courier,Vilnius,2022-10-13,,,Active,1526,44,2022-08-30,True,5,5
+EMP1062,Operations,Logistics Coordinator,Vilnius,2025-04-11,,,Active,1608,38,2025-03-04,True,5,5
+EMP1063,Operations,Logistics Coordinator,Vilnius,2022-07-21,,,Active,1248,38,2022-06-13,True,5,5
+EMP1064,Operations,Shift Supervisor,Riga,2020-10-11,,,Active,1919,45,2020-08-27,True,5,5
+EMP1065,Operations,Shift Supervisor,Tallinn,2023-09-18,,,Active,1436,13,2023-09-05,True,5,5
+EMP1066,Technology,DevOps Engineer,Riga,2022-12-23,,,Active,2444,14,2022-12-09,True,5,5
+EMP1067,Technology,DevOps Engineer,Vilnius,2024-11-22,2026-05-26,Performance,Exited,4094,87,2024-08-27,True,5,5
+EMP1068,Technology,Data Analyst,Riga,2020-06-30,,,Active,2006,65,2020-04-26,True,5,5
+EMP1069,Technology,QA Engineer,Riga,2024-01-31,,,Active,2286,65,2023-11-27,True,5,5
+EMP1070,Technology,DevOps Engineer,Riga,2023-07-09,,,Active,3230,25,2023-06-14,True,5,5
+EMP1071,Technology,IT Support Specialist,Vilnius,2024-07-06,2025-12-08,Resignation,Exited,4270,47,2024-05-20,True,5,5
+EMP1072,Technology,Software Engineer,Vilnius,2021-12-13,,,Active,4331,88,2021-09-16,True,5,5
+EMP1073,Technology,DevOps Engineer,Marupe,2023-05-29,,,Active,2860,46,2023-04-13,True,5,5
+EMP1074,Technology,Data Analyst,Tallinn,2025-03-19,,,Active,3811,66,2025-01-12,True,5,5
+EMP1075,Technology,Software Engineer,Riga,2020-12-13,,,Active,4111,46,2020-10-28,True,5,5
+EMP1076,Technology,Software Engineer,Vilnius,2022-08-20,,,Active,2920,49,2022-07-02,True,5,5
+EMP1077,Technology,QA Engineer,Vilnius,2022-09-29,,,Active,2298,70,2022-07-21,True,5,5
+EMP1078,Technology,Software Engineer,Tallinn,2022-03-07,,,Active,4024,59,2022-01-07,True,5,5
+EMP1079,Technology,Software Engineer,Tallinn,2021-03-12,2025-05-05,Redundancy,Exited,2896,64,2021-01-07,True,5,5
+EMP1080,Technology,QA Engineer,Tallinn,2026-04-02,,,Active,2497,41,2026-02-20,True,5,5
+EMP1081,Technology,QA Engineer,Tallinn,2026-04-08,,,Active,3299,86,2026-01-12,True,5,5
+EMP1082,Technology,IT Support Specialist,Riga,2025-08-29,,,Active,4244,64,2025-06-26,True,5,5
+EMP1083,Technology,QA Engineer,Riga,2025-01-17,,,Active,3012,43,2024-12-05,True,5,5
+EMP1084,Technology,DevOps Engineer,Riga,2025-06-07,,,Active,2979,90,2025-03-09,True,5,5
+EMP1085,Technology,Data Analyst,Vilnius,2022-08-18,,,Active,3375,44,2022-07-05,True,5,5
+EMP1086,Technology,Software Engineer,Riga,2021-09-09,,,Active,3568,39,2021-08-01,True,5,5
+EMP1087,Technology,Data Analyst,Tallinn,2024-08-26,,,Active,3355,62,2024-06-25,True,5,5
+EMP1088,Technology,QA Engineer,Marupe,2024-09-16,,,Active,4392,59,2024-07-19,False,3,5
+EMP1089,Technology,IT Support Specialist,Riga,2025-05-07,,,Active,3440,10,2025-04-27,True,5,5
+EMP1090,Technology,DevOps Engineer,Tallinn,2026-01-13,,,Active,4470,79,2025-10-26,True,5,5
+EMP1091,Technology,IT Support Specialist,Vilnius,2024-11-20,,,Active,2118,72,2024-09-09,True,5,5
+EMP1092,Technology,IT Support Specialist,Riga,2021-11-07,,,Active,2522,69,2021-08-30,True,5,5
+EMP1093,Technology,IT Support Specialist,Riga,2026-04-30,,,Active,2343,13,2026-04-17,True,5,5
+EMP1094,Technology,DevOps Engineer,Riga,2022-01-14,,,Active,3065,16,2021-12-29,True,5,5
+EMP1095,Customer Service,Quality Analyst,Riga,2023-10-14,,,Active,1584,58,2023-08-17,True,5,5
+EMP1096,Customer Service,Quality Analyst,Marupe,2020-12-01,,,Active,1319,70,2020-09-22,True,5,5
+EMP1097,Customer Service,Customer Care Agent,Marupe,2022-07-07,,,Active,2099,18,2022-06-19,False,1,5
+EMP1098,Customer Service,Customer Care Agent,Marupe,2022-03-27,2023-03-10,Contract End,Exited,1936,12,2022-03-15,True,5,5
+EMP1099,Customer Service,Team Lead,Marupe,2026-04-29,,,Active,1776,37,2026-03-23,True,5,5
+EMP1100,Customer Service,CX Specialist,Marupe,2021-04-14,2021-09-03,Resignation,Exited,1618,30,2021-03-15,True,5,5
+EMP1101,Customer Service,Team Lead,Tallinn,2024-06-12,,,Active,1377,35,2024-05-08,True,5,5
+EMP1102,Customer Service,Customer Care Agent,Marupe,2021-02-21,,,Active,2170,48,2021-01-04,True,5,5
+EMP1103,Customer Service,Quality Analyst,Marupe,2023-11-23,,,Active,1738,78,2023-09-06,True,5,5
+EMP1104,Customer Service,Quality Analyst,Riga,2020-02-21,,,Active,2142,63,2019-12-20,True,5,5
+EMP1105,Customer Service,Quality Analyst,Riga,2025-02-26,2026-02-18,Resignation,Exited,1745,29,2025-01-28,True,5,5
+EMP1106,Customer Service,Quality Analyst,Tallinn,2026-01-13,,,Active,1776,71,2025-11-03,True,5,5
+EMP1107,Customer Service,CX Specialist,Marupe,2023-08-13,,,Active,2150,41,2023-07-03,True,5,5
+EMP1108,Customer Service,Customer Care Agent,Marupe,2022-09-25,,,Active,1883,69,2022-07-18,True,5,5
+EMP1109,Customer Service,Quality Analyst,Riga,2025-07-17,,,Active,1486,51,2025-05-27,True,5,5
+EMP1110,Customer Service,Customer Care Agent,Tallinn,2023-10-26,,,Active,1910,45,2023-09-11,True,5,5
+EMP1111,Customer Service,Team Lead,Tallinn,2025-10-17,,,Active,1387,34,2025-09-13,True,5,5
+EMP1112,Customer Service,Team Lead,Riga,2025-05-04,,,Active,1758,72,2025-02-21,True,5,5
+EMP1113,Customer Service,Quality Analyst,Riga,2024-07-14,,,Active,1613,41,2024-06-03,True,5,5
+EMP1114,Customer Service,Quality Analyst,Riga,2024-10-08,,,Active,1638,80,2024-07-20,True,5,5
+EMP1115,Customer Service,Team Lead,Marupe,2022-10-26,,,Active,1423,39,2022-09-17,True,5,5
+EMP1116,Customer Service,Quality Analyst,Riga,2022-02-23,,,Active,2056,37,2022-01-17,True,5,5
+EMP1117,Customer Service,Team Lead,Vilnius,2021-02-15,2022-05-18,Contract End,Exited,1603,34,2021-01-12,True,5,5
+EMP1118,Customer Service,Team Lead,Tallinn,2023-01-28,,,Active,1355,15,2023-01-13,True,5,5
+EMP1119,Customer Service,CX Specialist,Tartu,2025-07-03,,,Active,2193,23,2025-06-10,True,5,5
+EMP1120,Customer Service,CX Specialist,Tartu,2024-12-09,,,Active,1488,53,2024-10-17,True,5,5
+EMP1121,Customer Service,Customer Care Agent,Riga,2021-04-12,,,Active,1710,18,2021-03-25,True,5,5
+EMP1122,Customer Service,Team Lead,Tallinn,2021-09-13,,,Active,2130,29,2021-08-15,True,5,5
+EMP1123,Customer Service,Team Lead,Riga,2021-04-30,,,Active,2082,81,2021-02-08,True,5,5
+EMP1124,Customer Service,CX Specialist,Riga,2025-11-10,,,Active,1761,58,2025-09-13,True,5,5
+EMP1125,Customer Service,Team Lead,Vilnius,2023-06-04,2026-05-12,Resignation,Exited,1935,82,2023-03-14,True,5,5
+EMP1126,Customer Service,Customer Care Agent,Riga,2022-05-14,2023-12-16,Contract End,Exited,1976,43,2022-04-01,False,1,5
+EMP1127,Customer Service,Customer Care Agent,Riga,2020-01-11,,,Active,1761,62,2019-11-10,True,5,5
+EMP1128,Customer Service,Customer Care Agent,Marupe,2022-08-06,,,Active,2023,46,2022-06-21,True,5,5
+EMP1129,Customer Service,Team Lead,Riga,2022-08-14,,,Active,2106,43,2022-07-02,True,5,5
+EMP1130,Customer Service,Team Lead,Tallinn,2024-10-07,2025-06-06,Resignation,Exited,1857,24,2024-09-13,True,5,5
+EMP1131,Finance,Controller,Tartu,2020-10-19,,,Active,2339,17,2020-10-02,True,5,5
+EMP1132,Finance,Controller,Riga,2024-12-03,,,Active,2959,25,2024-11-08,True,5,5
+EMP1133,Finance,Finance Manager,Vilnius,2025-08-11,,,Active,3011,79,2025-05-24,True,5,5
+EMP1134,Finance,Financial Analyst,Riga,2023-08-13,2024-07-02,Redundancy,Exited,2512,87,2023-05-18,True,5,5
+EMP1135,Finance,Finance Manager,Vilnius,2023-01-08,,,Active,2082,83,2022-10-17,True,5,5
+EMP1136,Finance,Financial Analyst,Tallinn,2023-02-13,,,Active,3198,33,2023-01-11,True,5,5
+EMP1137,Finance,Accountant,Vilnius,2025-04-09,,,Active,2836,54,2025-02-14,True,5,5
+EMP1138,Finance,Finance Manager,Vilnius,2023-09-12,,,Active,3420,62,2023-07-12,True,5,5
+EMP1139,Finance,Financial Analyst,Tallinn,2026-03-03,,,Active,2931,14,2026-02-17,True,5,5
+EMP1140,Finance,Finance Manager,Riga,2024-07-13,,,Active,2002,75,2024-04-29,True,5,5
+EMP1141,Finance,Finance Manager,Marupe,2020-08-10,,,Active,3061,34,2020-07-07,True,5,5
+EMP1142,Finance,Finance Manager,Riga,2020-07-30,,,Active,2546,36,2020-06-24,True,5,5
+EMP1143,Finance,Accountant,Riga,2025-06-08,,,Active,2059,25,2025-05-14,True,5,5
+EMP1144,Finance,Financial Analyst,Tallinn,2021-10-10,2024-04-22,Resignation,Exited,3128,49,2021-08-22,False,3,5
+EMP1145,People & Culture,HR Coordinator,Vilnius,2021-04-26,,,Active,2820,29,2021-03-28,True,5,5
+EMP1146,People & Culture,Talent Acquisition Specialist,Tallinn,2024-08-28,2025-04-23,Resignation,Exited,2767,71,2024-06-18,True,5,5
+EMP1147,People & Culture,HR Coordinator,Riga,2020-10-12,,,Active,2649,45,2020-08-28,True,5,5
+EMP1148,People & Culture,L&D Specialist,Vilnius,2020-01-11,,,Active,2411,46,2019-11-26,True,5,5
+EMP1149,People & Culture,L&D Specialist,Riga,2021-08-31,,,Active,2903,67,2021-06-25,True,5,5
+EMP1150,People & Culture,L&D Specialist,Vilnius,2025-02-08,,,Active,2186,51,2024-12-19,True,5,5
+EMP1151,People & Culture,L&D Specialist,Tallinn,2022-08-14,,,Active,1889,62,2022-06-13,True,5,5
+EMP1152,People & Culture,HR Coordinator,Marupe,2024-04-30,,,Active,2814,29,2024-04-01,True,5,5
+EMP1153,People & Culture,Talent Acquisition Specialist,Riga,2021-02-15,,,Active,2004,66,2020-12-11,True,5,5
+EMP1154,People & Culture,HR Coordinator,Riga,2024-08-06,,,Active,1953,29,2024-07-08,True,5,5
+EMP1155,People & Culture,L&D Specialist,Riga,2024-06-16,,,Active,2472,20,2024-05-27,True,5,5
+EMP1156,Sales,Sales Coordinator,Marupe,2023-07-21,,,Active,2971,90,2023-04-22,True,5,5
+EMP1157,Sales,Sales Coordinator,Riga,2020-05-27,2023-11-15,Performance,Exited,1640,89,2020-02-28,True,5,5
+EMP1158,Sales,Account Manager,Vilnius,2021-01-05,,,Active,1701,65,2020-11-01,True,5,5
+EMP1159,Sales,Business Development Manager,Marupe,2024-12-22,,,Active,2921,31,2024-11-21,False,0,5
+EMP1160,Sales,Business Development Manager,Tallinn,2023-04-16,,,Active,2267,55,2023-02-20,True,5,5
+EMP1161,Sales,Business Development Manager,Tallinn,2026-05-07,,,Active,1848,33,2026-04-04,True,5,5
+EMP1162,Sales,Sales Coordinator,Riga,2022-09-13,,,Active,3369,73,2022-07-02,True,5,5
+EMP1163,Sales,Business Development Manager,Riga,2022-11-06,,,Active,2022,68,2022-08-30,True,5,5
+EMP1164,Sales,Business Development Manager,Marupe,2023-03-24,2025-05-29,Performance,Exited,1823,79,2023-01-04,True,5,5
+EMP1165,Sales,Business Development Manager,Vilnius,2024-10-03,,,Active,2435,42,2024-08-22,True,5,5
+EMP1166,Sales,Business Development Manager,Riga,2025-06-02,,,Active,1985,23,2025-05-10,True,5,5
+EMP1167,Sales,Sales Coordinator,Riga,2023-04-24,,,Active,3199,12,2023-04-12,True,5,5
+EMP1168,Sales,Business Development Manager,Vilnius,2020-07-19,,,Active,3026,87,2020-04-23,True,5,5
+EMP1169,Sales,Sales Coordinator,Marupe,2022-07-31,,,Active,3142,87,2022-05-05,True,5,5
+EMP1170,Sales,Business Development Manager,Vilnius,2022-10-23,2023-04-11,Performance,Exited,2786,27,2022-09-26,True,5,5
+EMP1171,Sales,Business Development Manager,Vilnius,2020-05-16,,,Active,2247,84,2020-02-22,True,5,5
+EMP1172,Sales,Business Development Manager,Riga,2023-08-31,2026-02-11,Resignation,Exited,1859,63,2023-06-29,True,5,5

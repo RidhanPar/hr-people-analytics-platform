@@ -1,0 +1,145 @@
+month,department,headcount_budget
+2024-07,Operations,48
+2024-08,Operations,48
+2024-09,Operations,46
+2024-10,Operations,45
+2024-11,Operations,43
+2024-12,Operations,41
+2025-01,Operations,41
+2025-02,Operations,41
+2025-03,Operations,43
+2025-04,Operations,45
+2025-05,Operations,46
+2025-06,Operations,48
+2025-07,Operations,48
+2025-08,Operations,48
+2025-09,Operations,46
+2025-10,Operations,45
+2025-11,Operations,43
+2025-12,Operations,41
+2026-01,Operations,41
+2026-02,Operations,41
+2026-03,Operations,43
+2026-04,Operations,45
+2026-05,Operations,46
+2026-06,Operations,48
+2024-07,Technology,21
+2024-08,Technology,21
+2024-09,Technology,20
+2024-10,Technology,20
+2024-11,Technology,19
+2024-12,Technology,18
+2025-01,Technology,18
+2025-02,Technology,18
+2025-03,Technology,19
+2025-04,Technology,20
+2025-05,Technology,20
+2025-06,Technology,21
+2025-07,Technology,21
+2025-08,Technology,21
+2025-09,Technology,20
+2025-10,Technology,20
+2025-11,Technology,19
+2025-12,Technology,18
+2026-01,Technology,18
+2026-02,Technology,18
+2026-03,Technology,19
+2026-04,Technology,20
+2026-05,Technology,20
+2026-06,Technology,21
+2024-07,Customer Service,27
+2024-08,Customer Service,26
+2024-09,Customer Service,26
+2024-10,Customer Service,25
+2024-11,Customer Service,24
+2024-12,Customer Service,23
+2025-01,Customer Service,23
+2025-02,Customer Service,23
+2025-03,Customer Service,24
+2025-04,Customer Service,25
+2025-05,Customer Service,26
+2025-06,Customer Service,26
+2025-07,Customer Service,27
+2025-08,Customer Service,26
+2025-09,Customer Service,26
+2025-10,Customer Service,25
+2025-11,Customer Service,24
+2025-12,Customer Service,23
+2026-01,Customer Service,23
+2026-02,Customer Service,23
+2026-03,Customer Service,23
+2026-04,Customer Service,25
+2026-05,Customer Service,26
+2026-06,Customer Service,26
+2024-07,Finance,10
+2024-08,Finance,10
+2024-09,Finance,10
+2024-10,Finance,10
+2024-11,Finance,9
+2024-12,Finance,9
+2025-01,Finance,9
+2025-02,Finance,9
+2025-03,Finance,9
+2025-04,Finance,10
+2025-05,Finance,10
+2025-06,Finance,10
+2025-07,Finance,10
+2025-08,Finance,10
+2025-09,Finance,10
+2025-10,Finance,10
+2025-11,Finance,9
+2025-12,Finance,9
+2026-01,Finance,9
+2026-02,Finance,9
+2026-03,Finance,9
+2026-04,Finance,10
+2026-05,Finance,10
+2026-06,Finance,10
+2024-07,People & Culture,8
+2024-08,People & Culture,8
+2024-09,People & Culture,8
+2024-10,People & Culture,8
+2024-11,People & Culture,7
+2024-12,People & Culture,7
+2025-01,People & Culture,7
+2025-02,People & Culture,7
+2025-03,People & Culture,7
+2025-04,People & Culture,8
+2025-05,People & Culture,8
+2025-06,People & Culture,8
+2025-07,People & Culture,8
+2025-08,People & Culture,8
+2025-09,People & Culture,8
+2025-10,People & Culture,8
+2025-11,People & Culture,7
+2025-12,People & Culture,7
+2026-01,People & Culture,7
+2026-02,People & Culture,7
+2026-03,People & Culture,7
+2026-04,People & Culture,8
+2026-05,People & Culture,8
+2026-06,People & Culture,8
+2024-07,Sales,12
+2024-08,Sales,12
+2024-09,Sales,12
+2024-10,Sales,12
+2024-11,Sales,11
+2024-12,Sales,11
+2025-01,Sales,11
+2025-02,Sales,11
+2025-03,Sales,11
+2025-04,Sales,12
+2025-05,Sales,12
+2025-06,Sales,12
+2025-07,Sales,12
+2025-08,Sales,12
+2025-09,Sales,12
+2025-10,Sales,12
+2025-11,Sales,11
+2025-12,Sales,11
+2026-01,Sales,11
+2026-02,Sales,11
+2026-03,Sales,11
+2026-04,Sales,12
+2026-05,Sales,12
+2026-06,Sales,12
