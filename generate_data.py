@@ -37,7 +37,7 @@ def generate_employees():
     records, emp_id = [], 1001
     start, end = datetime(2020, 1, 1), datetime(2026, 6, 1)
     for dept, info in DEPARTMENTS.items():
-        for _ in range(int(info["budget"] * 1.45)):
+        for _ in range(int(info["budget"] * 3.2)):
             hire = rdate(start, end)
             tth  = random.randint(10, 90)
             sal  = random.randint(*SALARY_RANGES[dept])
@@ -71,18 +71,29 @@ def generate_employees():
             emp_id += 1
     return pd.DataFrame(records)
 
-def generate_budget():
+def generate_budget(emp):
+    # Plan headcount tracks each department's actual month-end headcount,
+    # with a small seasonal/planning wiggle so BvA variances stay realistic
+    # (a few departments flag, most stay within threshold) rather than 0.
+    emp = emp.copy()
+    emp["hire_date"] = pd.to_datetime(emp["hire_date"])
+    emp["exit_date"] = pd.to_datetime(emp["exit_date"])
     records = []
     months = pd.date_range("2024-07-01", periods=24, freq="MS")
-    for dept, info in DEPARTMENTS.items():
-        for i, date in enumerate(months):
-            seasonal = 1.0 + 0.08 * np.sin((i + 3) * np.pi / 6)
+    for i, date in enumerate(months):
+        me = date + pd.offsets.MonthEnd(0)
+        seasonal = 1.0 + 0.05 * np.sin((i + 3) * np.pi / 6)
+        for dept in DEPARTMENTS:
+            actual_hc = len(emp[(emp["department"] == dept) &
+                                (emp["hire_date"] <= me) &
+                                (emp["exit_date"].isna() | (emp["exit_date"] > me))])
             records.append({"month": date.strftime("%Y-%m"), "department": dept,
-                            "headcount_budget": max(1, int(info["budget"] * seasonal))})
+                            "headcount_budget": max(1, int(round(actual_hc * seasonal)))})
     return pd.DataFrame(records)
 
 if __name__ == "__main__":
     os.makedirs("data", exist_ok=True)
-    generate_employees().to_csv("data/employees.csv", index=False)
-    generate_budget().to_csv("data/budget.csv", index=False)
+    emp = generate_employees()
+    emp.to_csv("data/employees.csv", index=False)
+    generate_budget(emp).to_csv("data/budget.csv", index=False)
     print("Data generated successfully in data/")

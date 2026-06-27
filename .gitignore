@@ -4,4 +4,5 @@ __pycache__/
 venv/
 .streamlit/secrets.toml
 streamlit.log
+.claude/
 .DS_Store

@@ -15,13 +15,16 @@ import subprocess, io, os
 
 st.set_page_config(page_title="HR People Analytics", page_icon="👥", layout="wide")
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
 @st.cache_data
 def load_data():
-    if not os.path.exists("data/employees.csv"):
-        subprocess.run(["python", "generate_data.py"], check=True)
-    emp = pd.read_csv("data/employees.csv",
+    emp_path = os.path.join(BASE_DIR, "data", "employees.csv")
+    if not os.path.exists(emp_path):
+        subprocess.run(["python", "generate_data.py"], check=True, cwd=BASE_DIR)
+    emp = pd.read_csv(emp_path,
                       parse_dates=["hire_date", "exit_date", "job_opening_date"])
-    budget = pd.read_csv("data/budget.csv")
+    budget = pd.read_csv(os.path.join(BASE_DIR, "data", "budget.csv"))
     budget["month"] = pd.to_datetime(budget["month"])
     return emp, budget
 
@@ -53,7 +56,14 @@ recent_hires = df[(df["hire_date"] >= report_dt - timedelta(days=365)) &
 
 # ── KPIs ─────────────────────────────────────────────────────────────────────
 total_hc      = len(active)
-attrition_pct = (len(exits_90d) / max(len(hc_90d_ago), 1)) * 100
+# Annualised attrition: (exits in period / avg headcount) × (12 / months)
+hc_start = len(df[
+    (df["hire_date"] <= report_dt - timedelta(days=90)) &
+    (df["exit_date"].isna() | (df["exit_date"] > report_dt - timedelta(days=90)))
+])
+hc_end = len(active)
+avg_hc_90d = max((hc_start + hc_end) / 2, 1)
+attrition_pct = (len(exits_90d) / avg_hc_90d) * (12 / 3) * 100
 avg_tth       = recent_hires["time_to_hire_days"].mean() if len(recent_hires) else 0
 ob_pct        = active["onboarding_complete"].mean() * 100 if len(active) else 0
 avg_sal       = active["gross_salary_eur"].mean() if len(active) else 0
@@ -66,7 +76,7 @@ st.divider()
 
 c1, c2, c3, c4, c5, c6 = st.columns(6)
 c1.metric("Total Headcount",     total_hc,              delta=f"+{new_30d} new (30d)")
-c2.metric("Attrition Rate (90d)", f"{attrition_pct:.1f}%")
+c2.metric("Attrition Rate (Ann.)", f"{attrition_pct:.1f}%")
 c3.metric("Avg Time to Hire",    f"{avg_tth:.0f} days")
 c4.metric("Onboarding Complete", f"{ob_pct:.1f}%")
 c5.metric("Avg Gross Salary",    f"€{avg_sal:,.0f}")
@@ -74,10 +84,11 @@ c6.metric("Exits (30d)",         len(exits_30d))
 
 st.divider()
 
-tab1, tab2, tab3, tab4, tab5 = st.tabs([
+tab1, tab2, tab3, tab_risk, tab4, tab5 = st.tabs([
     "📈 Headcount & Attrition",
     "📊 Headcount vs Budget (BvA)",
     "🎯 Lifecycle Tracking",
+    "⚠️ Flight Risk",
     "🌍 Location View",
     "📥 Export & AI Insights",
 ])
@@ -133,27 +144,51 @@ with tab1:
             fig4.update_layout(height=300, margin=dict(t=10, b=10))
             st.plotly_chart(fig4, use_container_width=True)
 
+    st.markdown("---")
+    st.subheader("📅 Tenure Distribution")
+    tenure = active.copy()
+    tenure["tenure_months"] = ((report_dt - tenure["hire_date"]).dt.days / 30).round(0)
+    tenure["Tenure Band"] = pd.cut(tenure["tenure_months"],
+                                    bins=[0, 6, 12, 24, 48, float("inf")],
+                                    labels=["0-6 months", "6-12 months", "1-2 years", "2-4 years", "4+ years"])
+    tb = tenure.groupby("Tenure Band", observed=True).size().reset_index(name="Count")
+    fig_tenure = px.bar(tb, x="Tenure Band", y="Count",
+                        color_discrete_sequence=["#2E5FA3"],
+                        labels={"Tenure Band": "", "Count": "Employees"})
+    fig_tenure.update_layout(height=280, margin=dict(t=10, b=10))
+    st.plotly_chart(fig_tenure, use_container_width=True)
+    med_tenure = tenure["tenure_months"].median()
+    st.caption(f"Median tenure: **{med_tenure:.0f} months**. Employees in the 6-18 month band carry the highest voluntary exit risk.")
+
 # ── TAB 2 ────────────────────────────────────────────────────────────────────
 with tab2:
     st.subheader("Headcount vs Budget — Current Month")
     st.caption("Departments exceeding ±5% variance are flagged.")
-    rows = []
+    # Build BvA using vectorized pandas instead of nested loops
+    bva_rows = []
     for m in pd.date_range("2024-07-01", report_dt, freq="MS"):
         me = m + pd.offsets.MonthEnd(0)
-        for dept in sel_depts:
-            actual = len(df[(df["department"] == dept) &
-                            (df["hire_date"] <= me) &
-                            (df["exit_date"].isna() | (df["exit_date"] > me))])
-            brow = budget_df[(budget_df["month"] == m) & (budget_df["department"] == dept)]
-            bud  = int(brow["headcount_budget"].values[0]) if len(brow) else 0
-            var  = actual - bud
-            vpct = (var / max(bud, 1)) * 100
-            rows.append({"Month": m.strftime("%Y-%m"), "Department": dept,
-                         "Actual HC": actual, "Budget HC": bud,
-                         "Variance": var, "Variance %": f"{vpct:+.1f}%",
-                         "Status": "🔴 FLAG" if abs(vpct) > 5 else "✅ OK"})
-    bva = pd.DataFrame(rows)
+        # Count active per dept at month end in one groupby
+        snapshot = df[
+            (df["hire_date"] <= me) &
+            (df["exit_date"].isna() | (df["exit_date"] > me))
+        ].groupby("department").size().reset_index(name="Actual HC")
+        snapshot["Month"] = m.strftime("%Y-%m")
+
+        bmonth = budget_df[budget_df["month"] == m][["department", "headcount_budget"]]
+        snapshot = snapshot.merge(bmonth, on="department", how="left").fillna(0)
+        snapshot["Budget HC"] = snapshot["headcount_budget"].astype(int)
+        snapshot["Variance"] = snapshot["Actual HC"] - snapshot["Budget HC"]
+        snapshot["Variance %"] = (snapshot["Variance"] / snapshot["Budget HC"].replace(0, 1) * 100).round(1).apply(lambda x: f"{x:+.1f}%")
+        snapshot["Status"] = snapshot["Variance"].abs().apply(
+            lambda v: "🔴 FLAG" if (v / max(snapshot["Budget HC"].mean(), 1)) * 100 > 5 else "✅ OK"
+        )
+        bva_rows.append(snapshot[snapshot["department"].isin(sel_depts)])
+
+    bva = pd.concat(bva_rows, ignore_index=True)
     latest = bva[bva["Month"] == bva["Month"].max()].copy()
+    latest = latest[["Month", "department", "Actual HC", "Budget HC",
+                     "Variance", "Variance %", "Status"]].rename(columns={"department": "Department"})
 
     def hl(row):
         return ["background-color: #fde8e8" if "🔴" in str(row["Status"]) else ""] * len(row)
@@ -167,7 +202,7 @@ with tab2:
 
     st.subheader("BvA Trend")
     dept_sel = st.selectbox("Department", sel_depts)
-    td = bva[bva["Department"] == dept_sel].copy()
+    td = bva[bva["department"] == dept_sel].copy()
     td["Month_dt"] = pd.to_datetime(td["Month"])
     figbva = go.Figure()
     figbva.add_trace(go.Scatter(x=td["Month_dt"], y=td["Actual HC"],
@@ -212,6 +247,107 @@ with tab3:
                   color_discrete_sequence=["#27AE60"])
     fig7.update_layout(height=260, margin=dict(t=10, b=10))
     st.plotly_chart(fig7, use_container_width=True)
+
+    st.markdown("---")
+    st.subheader("💰 Compensation Distribution by Department")
+    col_sal1, col_sal2 = st.columns(2)
+
+    with col_sal1:
+        fig_sal = px.box(active, x="department", y="gross_salary_eur",
+                         color_discrete_sequence=["#2E5FA3"],
+                         labels={"department": "", "gross_salary_eur": "Gross Salary (EUR)"},
+                         title="Salary Range by Department")
+        fig_sal.update_layout(height=340, margin=dict(t=40, b=10))
+        st.plotly_chart(fig_sal, use_container_width=True)
+
+    with col_sal2:
+        fig_tenure_sal = px.scatter(active,
+                                    x=(report_dt - active["hire_date"]).dt.days / 365,
+                                    y="gross_salary_eur",
+                                    color="department",
+                                    color_discrete_sequence=px.colors.qualitative.Set2,
+                                    labels={"x": "Tenure (years)", "gross_salary_eur": "Gross Salary (EUR)"},
+                                    title="Salary vs Tenure",
+                                    hover_data=["role", "location"])
+        fig_tenure_sal.update_layout(height=340, margin=dict(t=40, b=10))
+        st.plotly_chart(fig_tenure_sal, use_container_width=True)
+
+# ── FLIGHT RISK ──────────────────────────────────────────────────────────────
+with tab_risk:
+    st.subheader("⚠️ Employee Flight Risk Scoring")
+    st.caption("Rule-based risk model. Flags employees with combined indicators of early departure.")
+
+    # Score each active employee
+    risk = active.copy()
+    risk["tenure_days"] = (report_dt - risk["hire_date"]).dt.days
+
+    # Department attrition rate (12m) as context
+    dept_att = {}
+    for dept in risk["department"].unique():
+        dept_exits = len(df[(df["department"] == dept) &
+                            (df["exit_date"] >= report_dt - timedelta(days=365)) &
+                            (df["exit_date"] <= report_dt)])
+        dept_total = len(df[(df["department"] == dept) &
+                            (df["hire_date"] <= report_dt - timedelta(days=365))])
+        dept_att[dept] = (dept_exits / max(dept_total, 1)) * 100
+    risk["dept_attrition_pct"] = risk["department"].map(dept_att)
+
+    # Scoring rules (each adds to score out of 100)
+    risk["score"] = 0
+    # Short tenure risk (0-6 months = highest risk band)
+    risk.loc[risk["tenure_days"] < 180, "score"] += 35
+    risk.loc[(risk["tenure_days"] >= 180) & (risk["tenure_days"] < 540), "score"] += 20
+    # Incomplete onboarding
+    risk.loc[~risk["onboarding_complete"], "score"] += 25
+    # In a high-attrition department (>10% annualised)
+    risk.loc[risk["dept_attrition_pct"] > 10, "score"] += 25
+    # Partial onboarding tasks (tasks done < 3 out of 5)
+    risk.loc[risk["onboarding_tasks_done"] < 3, "score"] += 15
+
+    risk["Risk Level"] = pd.cut(risk["score"],
+                                 bins=[-1, 30, 60, 101],
+                                 labels=["🟢 Low", "🟡 Medium", "🔴 High"])
+    risk["Tenure (months)"] = (risk["tenure_days"] / 30).round(1)
+
+    # Summary
+    r1, r2, r3 = st.columns(3)
+    r1.metric("🔴 High Risk",   (risk["Risk Level"] == "🔴 High").sum())
+    r2.metric("🟡 Medium Risk", (risk["Risk Level"] == "🟡 Medium").sum())
+    r3.metric("🟢 Low Risk",    (risk["Risk Level"] == "🟢 Low").sum())
+
+    st.markdown("---")
+
+    # Risk distribution by department
+    col_a, col_b = st.columns(2)
+    with col_a:
+        st.subheader("Risk Distribution by Department")
+        risk_dept = risk.groupby(["department", "Risk Level"], observed=True).size().reset_index(name="Count")
+        fig_risk = px.bar(risk_dept, x="department", y="Count", color="Risk Level",
+                          barmode="stack",
+                          color_discrete_map={"🔴 High": "#E05C4B", "🟡 Medium": "#F5A623", "🟢 Low": "#27AE60"},
+                          labels={"department": ""})
+        fig_risk.update_layout(height=320, margin=dict(t=10, b=10))
+        st.plotly_chart(fig_risk, use_container_width=True)
+
+    with col_b:
+        st.subheader("Risk Score vs Tenure")
+        fig_scatter = px.scatter(risk, x="Tenure (months)", y="score",
+                                 color="Risk Level",
+                                 color_discrete_map={"🔴 High": "#E05C4B", "🟡 Medium": "#F5A623", "🟢 Low": "#27AE60"},
+                                 hover_data=["department", "role"],
+                                 labels={"score": "Risk Score"})
+        fig_scatter.update_layout(height=320, margin=dict(t=10, b=10))
+        st.plotly_chart(fig_scatter, use_container_width=True)
+
+    st.subheader("High Risk Employee List")
+    high_risk = risk[risk["Risk Level"] == "🔴 High"][[
+        "employee_id", "department", "role", "location",
+        "Tenure (months)", "onboarding_complete", "score", "Risk Level"
+    ]].sort_values("score", ascending=False)
+    st.dataframe(high_risk.rename(columns={"score": "Risk Score", "onboarding_complete": "Onboarding Done"}),
+                 use_container_width=True, hide_index=True)
+
+    st.caption("Risk factors: Tenure under 6 months (+35pts), incomplete onboarding (+25pts), high-attrition department (+25pts), fewer than 3 onboarding tasks done (+15pts).")
 
 # ── TAB 4 ────────────────────────────────────────────────────────────────────
 with tab4:
