@@ -107,7 +107,7 @@ with tab1:
         fig = px.area(pd.DataFrame(rows), x="Month", y="Headcount",
                       color_discrete_sequence=["#2E5FA3"])
         fig.update_layout(height=300, margin=dict(t=10, b=10))
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     with r:
         st.subheader("Monthly Attrition Rate (%)")
@@ -123,7 +123,7 @@ with tab1:
         fig2.add_hline(y=att["Rate"].mean(), line_dash="dash", line_color="gray",
                        annotation_text=f"Avg {att['Rate'].mean():.1f}%")
         fig2.update_layout(height=300, margin=dict(t=10, b=10))
-        st.plotly_chart(fig2, use_container_width=True)
+        st.plotly_chart(fig2, width="stretch")
 
     l2, r2 = st.columns(2)
     with l2:
@@ -132,7 +132,7 @@ with tab1:
         fig3 = px.bar(dh, x="HC", y="department", orientation="h",
                       color_discrete_sequence=["#2E5FA3"], labels={"department": "", "HC": "Headcount"})
         fig3.update_layout(height=300, margin=dict(t=10, b=10))
-        st.plotly_chart(fig3, use_container_width=True)
+        st.plotly_chart(fig3, width="stretch")
 
     with r2:
         st.subheader("Exit Reasons — Last 12 Months")
@@ -142,7 +142,7 @@ with tab1:
             fig4 = px.pie(rc, values="Count", names="Reason",
                           color_discrete_sequence=px.colors.qualitative.Set2)
             fig4.update_layout(height=300, margin=dict(t=10, b=10))
-            st.plotly_chart(fig4, use_container_width=True)
+            st.plotly_chart(fig4, width="stretch")
 
     st.markdown("---")
     st.subheader("📅 Tenure Distribution")
@@ -156,7 +156,7 @@ with tab1:
                         color_discrete_sequence=["#2E5FA3"],
                         labels={"Tenure Band": "", "Count": "Employees"})
     fig_tenure.update_layout(height=280, margin=dict(t=10, b=10))
-    st.plotly_chart(fig_tenure, use_container_width=True)
+    st.plotly_chart(fig_tenure, width="stretch")
     med_tenure = tenure["tenure_months"].median()
     st.caption(f"Median tenure: **{med_tenure:.0f} months**. Employees in the 6-18 month band carry the highest voluntary exit risk.")
 
@@ -193,7 +193,7 @@ with tab2:
     def hl(row):
         return ["background-color: #fde8e8" if "🔴" in str(row["Status"]) else ""] * len(row)
 
-    st.dataframe(latest.style.apply(hl, axis=1), use_container_width=True, hide_index=True)
+    st.dataframe(latest.style.apply(hl, axis=1), width="stretch", hide_index=True)
     f = latest["Status"].str.contains("🔴").sum()
     if f:
         st.warning(f"⚠️ {f} department(s) exceed 5% variance threshold.")
@@ -210,7 +210,7 @@ with tab2:
     figbva.add_trace(go.Scatter(x=td["Month_dt"], y=td["Budget HC"],
                                 name="Budget", line=dict(color="#E05C4B", width=2, dash="dash")))
     figbva.update_layout(height=320, margin=dict(t=10, b=10), yaxis_title="Headcount")
-    st.plotly_chart(figbva, use_container_width=True)
+    st.plotly_chart(figbva, width="stretch")
 
 # ── TAB 3 ────────────────────────────────────────────────────────────────────
 with tab3:
@@ -226,7 +226,7 @@ with tab3:
                       range_x=[0, 100], labels={"department": "", "Rate": "Completion %"})
         fig5.add_vline(x=90, line_dash="dash", line_color="gray", annotation_text="Target 90%")
         fig5.update_layout(height=300, margin=dict(t=10, b=10), coloraxis_showscale=False)
-        st.plotly_chart(fig5, use_container_width=True)
+        st.plotly_chart(fig5, width="stretch")
 
     with r:
         st.subheader("Avg Time to Hire (Last 12 Months)")
@@ -236,7 +236,7 @@ with tab3:
                       color_discrete_sequence=["#6C63FF"], labels={"department": ""})
         fig6.add_vline(x=30, line_dash="dash", line_color="green", annotation_text="Target: 30d")
         fig6.update_layout(height=300, margin=dict(t=10, b=10))
-        st.plotly_chart(fig6, use_container_width=True)
+        st.plotly_chart(fig6, width="stretch")
 
     st.subheader("New Hire Trend (Monthly)")
     nh = []
@@ -246,7 +246,7 @@ with tab3:
     fig7 = px.bar(pd.DataFrame(nh), x="Month", y="New Hires",
                   color_discrete_sequence=["#27AE60"])
     fig7.update_layout(height=260, margin=dict(t=10, b=10))
-    st.plotly_chart(fig7, use_container_width=True)
+    st.plotly_chart(fig7, width="stretch")
 
     st.markdown("---")
     st.subheader("💰 Compensation Distribution by Department")
@@ -258,7 +258,7 @@ with tab3:
                          labels={"department": "", "gross_salary_eur": "Gross Salary (EUR)"},
                          title="Salary Range by Department")
         fig_sal.update_layout(height=340, margin=dict(t=40, b=10))
-        st.plotly_chart(fig_sal, use_container_width=True)
+        st.plotly_chart(fig_sal, width="stretch")
 
     with col_sal2:
         fig_tenure_sal = px.scatter(active,
@@ -270,7 +270,7 @@ with tab3:
                                     title="Salary vs Tenure",
                                     hover_data=["role", "location"])
         fig_tenure_sal.update_layout(height=340, margin=dict(t=40, b=10))
-        st.plotly_chart(fig_tenure_sal, use_container_width=True)
+        st.plotly_chart(fig_tenure_sal, width="stretch")
 
 # ── FLIGHT RISK ──────────────────────────────────────────────────────────────
 with tab_risk:
@@ -327,7 +327,7 @@ with tab_risk:
                           color_discrete_map={"🔴 High": "#E05C4B", "🟡 Medium": "#F5A623", "🟢 Low": "#27AE60"},
                           labels={"department": ""})
         fig_risk.update_layout(height=320, margin=dict(t=10, b=10))
-        st.plotly_chart(fig_risk, use_container_width=True)
+        st.plotly_chart(fig_risk, width="stretch")
 
     with col_b:
         st.subheader("Risk Score vs Tenure")
@@ -337,7 +337,7 @@ with tab_risk:
                                  hover_data=["department", "role"],
                                  labels={"score": "Risk Score"})
         fig_scatter.update_layout(height=320, margin=dict(t=10, b=10))
-        st.plotly_chart(fig_scatter, use_container_width=True)
+        st.plotly_chart(fig_scatter, width="stretch")
 
     st.subheader("High Risk Employee List")
     high_risk = risk[risk["Risk Level"] == "🔴 High"][[
@@ -345,7 +345,7 @@ with tab_risk:
         "Tenure (months)", "onboarding_complete", "score", "Risk Level"
     ]].sort_values("score", ascending=False)
     st.dataframe(high_risk.rename(columns={"score": "Risk Score", "onboarding_complete": "Onboarding Done"}),
-                 use_container_width=True, hide_index=True)
+                 width="stretch", hide_index=True)
 
     st.caption("Risk factors: Tenure under 6 months (+35pts), incomplete onboarding (+25pts), high-attrition department (+25pts), fewer than 3 onboarding tasks done (+15pts).")
 
@@ -358,7 +358,7 @@ with tab4:
         fig8 = px.bar(lh.sort_values("HC", ascending=False), x="location", y="HC",
                       color_discrete_sequence=["#2E5FA3"], labels={"location": "", "HC": "Headcount"})
         fig8.update_layout(height=300, margin=dict(t=10, b=10))
-        st.plotly_chart(fig8, use_container_width=True)
+        st.plotly_chart(fig8, width="stretch")
 
     with r:
         st.subheader("Attrition Rate by Location (12m)")
@@ -373,7 +373,7 @@ with tab4:
         fig9 = px.bar(pd.DataFrame(la).sort_values("Attrition %", ascending=False),
                       x="Location", y="Attrition %", color_discrete_sequence=["#E05C4B"])
         fig9.update_layout(height=300, margin=dict(t=10, b=10))
-        st.plotly_chart(fig9, use_container_width=True)
+        st.plotly_chart(fig9, width="stretch")
 
     st.subheader("Department Breakdown by Location")
     dl = active.groupby(["location", "department"]).size().reset_index(name="Count")
@@ -381,7 +381,7 @@ with tab4:
                    color_discrete_sequence=px.colors.qualitative.Set2,
                    labels={"location": "", "Count": "Headcount"})
     fig10.update_layout(height=340, margin=dict(t=10, b=10))
-    st.plotly_chart(fig10, use_container_width=True)
+    st.plotly_chart(fig10, width="stretch")
 
 # ── TAB 5 ────────────────────────────────────────────────────────────────────
 with tab5:
