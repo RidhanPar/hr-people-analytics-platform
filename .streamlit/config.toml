@@ -1,0 +1,9 @@
+[theme]
+# The dashboard CSS is designed for a light content area with a dark sidebar.
+# Pin the light base so section headers (#1a1f36) and white KPI cards render correctly.
+base = "light"
+primaryColor = "#2E5FA3"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f5f7fa"
+textColor = "#1a1f36"
+font = "sans serif"

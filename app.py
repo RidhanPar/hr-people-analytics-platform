@@ -15,6 +15,159 @@ import subprocess, io, os
 
 st.set_page_config(page_title="HR People Analytics", page_icon="👥", layout="wide")
 
+st.markdown("""
+<style>
+/* ── Global font & background ── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+html, body, [class*="css"] {
+    font-family: 'Inter', sans-serif;
+}
+
+/* ── Hide Streamlit default decoration ── */
+#MainMenu, footer, header { visibility: hidden; }
+.block-container { padding-top: 1.5rem; padding-bottom: 2rem; }
+
+/* ── KPI cards ── */
+.kpi-card {
+    background: #ffffff;
+    border: 1px solid #e8ecf0;
+    border-radius: 12px;
+    padding: 20px 24px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    text-align: left;
+    height: 100%;
+}
+.kpi-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #8a94a6;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
+}
+.kpi-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1a1f36;
+    margin-bottom: 4px;
+    line-height: 1.1;
+}
+.kpi-delta-pos {
+    font-size: 12px;
+    font-weight: 500;
+    color: #27AE60;
+}
+.kpi-delta-neg {
+    font-size: 12px;
+    font-weight: 500;
+    color: #E05C4B;
+}
+.kpi-delta-neu {
+    font-size: 12px;
+    font-weight: 500;
+    color: #8a94a6;
+}
+.kpi-icon {
+    font-size: 20px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+/* ── Section headers ── */
+.section-header {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a1f36;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #2E5FA3;
+    margin-bottom: 16px;
+    margin-top: 8px;
+}
+
+/* ── Page header banner ── */
+.page-header {
+    background: linear-gradient(135deg, #1a2f5e 0%, #2E5FA3 100%);
+    border-radius: 12px;
+    padding: 24px 32px;
+    margin-bottom: 24px;
+    color: white;
+}
+.page-header h1 {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0;
+    color: white;
+}
+.page-header p {
+    font-size: 13px;
+    margin: 4px 0 0 0;
+    color: rgba(255,255,255,0.75);
+}
+
+/* ── Sidebar styling ── */
+section[data-testid="stSidebar"] {
+    background: #1a1f36;
+}
+section[data-testid="stSidebar"] * {
+    color: #e0e4f0 !important;
+}
+section[data-testid="stSidebar"] .stMultiSelect > div > div {
+    background: #252d4a;
+    border-color: #3a4468;
+    color: #e0e4f0;
+}
+
+/* ── Tab styling ── */
+button[data-baseweb="tab"] {
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 16px;
+}
+button[data-baseweb="tab"][aria-selected="true"] {
+    color: #2E5FA3;
+    border-bottom: 2px solid #2E5FA3;
+}
+
+/* ── Dataframe ── */
+.stDataFrame { border-radius: 8px; overflow: hidden; }
+
+/* ── Alert/success boxes ── */
+.stAlert { border-radius: 8px; }
+
+/* ── Download button ── */
+.stDownloadButton button {
+    background: #2E5FA3;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 10px 20px;
+}
+.stDownloadButton button:hover { background: #1a4080; }
+
+/* ── Divider ── */
+hr { border-color: #e8ecf0; margin: 24px 0; }
+</style>
+""", unsafe_allow_html=True)
+
+
+def style_chart(fig, height=320):
+    fig.update_layout(
+        height=height,
+        margin=dict(t=16, b=16, l=8, r=8),
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(family="Inter", size=12, color="#4a5568"),
+        xaxis=dict(showgrid=False, zeroline=False, tickfont=dict(size=11)),
+        yaxis=dict(gridcolor="#f0f2f5", zeroline=False, tickfont=dict(size=11)),
+        legend=dict(bgcolor="rgba(0,0,0,0)", borderwidth=0),
+        hoverlabel=dict(bgcolor="white", bordercolor="#e8ecf0",
+                        font=dict(family="Inter", size=12)),
+    )
+    return fig
+
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 @st.cache_data
@@ -31,7 +184,14 @@ def load_data():
 emp_df, budget_df = load_data()
 
 # ── Sidebar ──────────────────────────────────────────────────────────────────
-st.sidebar.title("🔍 Filters")
+st.sidebar.markdown("""
+<div style="padding: 12px 0 20px 0; border-bottom: 1px solid #3a4468; margin-bottom: 20px;">
+    <div style="font-size: 18px; font-weight: 700; color: white;">👥 People Analytics</div>
+    <div style="font-size: 11px; color: #8a94a6; margin-top: 2px;">Baltic Region Dashboard</div>
+</div>
+<div style="font-size: 11px; font-weight: 600; color: #8a94a6; text-transform: uppercase;
+     letter-spacing: 0.08em; margin-bottom: 8px;">Filters</div>
+""", unsafe_allow_html=True)
 all_depts = sorted(emp_df["department"].unique())
 all_locs  = sorted(emp_df["location"].unique())
 sel_depts = st.sidebar.multiselect("Department", all_depts, default=all_depts)
@@ -70,19 +230,33 @@ avg_sal       = active["gross_salary_eur"].mean() if len(active) else 0
 new_30d       = len(df[(df["hire_date"] >= report_dt - timedelta(days=30)) &
                        (df["hire_date"] <= report_dt)])
 
-st.title("👥 HR People Analytics Platform")
-st.caption(f"People & Culture Dashboard  |  Baltic Region  |  As of **{report_dt.strftime('%d %b %Y')}**")
-st.divider()
+st.markdown(f"""
+<div class="page-header">
+    <h1>👥 HR People Analytics Platform</h1>
+    <p>People & Culture Dashboard &nbsp;·&nbsp; Baltic Region &nbsp;·&nbsp; As of <strong>{report_dt.strftime('%d %b %Y')}</strong></p>
+</div>
+""", unsafe_allow_html=True)
 
 c1, c2, c3, c4, c5, c6 = st.columns(6)
-c1.metric("Total Headcount",     total_hc,              delta=f"+{new_30d} new (30d)")
-c2.metric("Attrition Rate (Ann.)", f"{attrition_pct:.1f}%")
-c3.metric("Avg Time to Hire",    f"{avg_tth:.0f} days")
-c4.metric("Onboarding Complete", f"{ob_pct:.1f}%")
-c5.metric("Avg Gross Salary",    f"€{avg_sal:,.0f}")
-c6.metric("Exits (30d)",         len(exits_30d))
 
-st.divider()
+def kpi_card(col, icon, label, value, delta=None, delta_type="neu"):
+    col.markdown(f"""
+    <div class="kpi-card">
+        <span class="kpi-icon">{icon}</span>
+        <div class="kpi-label">{label}</div>
+        <div class="kpi-value">{value}</div>
+        {f'<div class="kpi-delta-{delta_type}">{delta}</div>' if delta else ''}
+    </div>
+    """, unsafe_allow_html=True)
+
+kpi_card(c1, "👥", "Total Headcount",       total_hc,                  f"▲ {new_30d} new this month",     "pos")
+kpi_card(c2, "📉", "Attrition Rate (Ann.)",  f"{attrition_pct:.1f}%",   "90-day rolling",                  "neu")
+kpi_card(c3, "⏱",  "Avg Time to Hire",       f"{avg_tth:.0f} days",     "Target: 30 days",                 "neu" if avg_tth <= 30 else "neg")
+kpi_card(c4, "🎯", "Onboarding Complete",    f"{ob_pct:.1f}%",          "Target: 90%",                     "pos" if ob_pct >= 90 else "neg")
+kpi_card(c5, "💶", "Avg Gross Salary",       f"€{avg_sal:,.0f}",        "Active employees",                "neu")
+kpi_card(c6, "🚪", "Exits (30 Days)",        len(exits_30d),            "Monitor for trend",               "neg" if len(exits_30d) > 3 else "neu")
+
+st.markdown("<br>", unsafe_allow_html=True)
 
 tab1, tab2, tab3, tab_risk, tab4, tab5 = st.tabs([
     "📈 Headcount & Attrition",
@@ -97,7 +271,7 @@ tab1, tab2, tab3, tab_risk, tab4, tab5 = st.tabs([
 with tab1:
     l, r = st.columns(2)
     with l:
-        st.subheader("Headcount Trend")
+        st.markdown('<div class="section-header">Headcount Trend</div>', unsafe_allow_html=True)
         rows = []
         for m in pd.date_range("2022-01-01", report_dt, freq="MS"):
             me = m + pd.offsets.MonthEnd(0)
@@ -106,11 +280,10 @@ with tab1:
             ])})
         fig = px.area(pd.DataFrame(rows), x="Month", y="Headcount",
                       color_discrete_sequence=["#2E5FA3"])
-        fig.update_layout(height=300, margin=dict(t=10, b=10))
-        st.plotly_chart(fig, width="stretch")
+        st.plotly_chart(style_chart(fig, 300), width="stretch")
 
     with r:
-        st.subheader("Monthly Attrition Rate (%)")
+        st.markdown('<div class="section-header">Monthly Attrition Rate (%)</div>', unsafe_allow_html=True)
         rows = []
         for m in pd.date_range("2022-01-01", report_dt, freq="MS"):
             me = m + pd.offsets.MonthEnd(0)
@@ -122,30 +295,27 @@ with tab1:
                       labels={"Rate": "Attrition %"})
         fig2.add_hline(y=att["Rate"].mean(), line_dash="dash", line_color="gray",
                        annotation_text=f"Avg {att['Rate'].mean():.1f}%")
-        fig2.update_layout(height=300, margin=dict(t=10, b=10))
-        st.plotly_chart(fig2, width="stretch")
+        st.plotly_chart(style_chart(fig2, 300), width="stretch")
 
     l2, r2 = st.columns(2)
     with l2:
-        st.subheader("Headcount by Department")
+        st.markdown('<div class="section-header">Headcount by Department</div>', unsafe_allow_html=True)
         dh = active.groupby("department").size().reset_index(name="HC").sort_values("HC")
         fig3 = px.bar(dh, x="HC", y="department", orientation="h",
                       color_discrete_sequence=["#2E5FA3"], labels={"department": "", "HC": "Headcount"})
-        fig3.update_layout(height=300, margin=dict(t=10, b=10))
-        st.plotly_chart(fig3, width="stretch")
+        st.plotly_chart(style_chart(fig3, 300), width="stretch")
 
     with r2:
-        st.subheader("Exit Reasons — Last 12 Months")
+        st.markdown('<div class="section-header">Exit Reasons — Last 12 Months</div>', unsafe_allow_html=True)
         if len(exits_12m):
             rc = exits_12m["exit_reason"].value_counts().reset_index()
             rc.columns = ["Reason", "Count"]
             fig4 = px.pie(rc, values="Count", names="Reason",
                           color_discrete_sequence=px.colors.qualitative.Set2)
-            fig4.update_layout(height=300, margin=dict(t=10, b=10))
-            st.plotly_chart(fig4, width="stretch")
+            st.plotly_chart(style_chart(fig4, 300), width="stretch")
 
     st.markdown("---")
-    st.subheader("📅 Tenure Distribution")
+    st.markdown('<div class="section-header">📅 Tenure Distribution</div>', unsafe_allow_html=True)
     tenure = active.copy()
     tenure["tenure_months"] = ((report_dt - tenure["hire_date"]).dt.days / 30).round(0)
     tenure["Tenure Band"] = pd.cut(tenure["tenure_months"],
@@ -155,14 +325,13 @@ with tab1:
     fig_tenure = px.bar(tb, x="Tenure Band", y="Count",
                         color_discrete_sequence=["#2E5FA3"],
                         labels={"Tenure Band": "", "Count": "Employees"})
-    fig_tenure.update_layout(height=280, margin=dict(t=10, b=10))
-    st.plotly_chart(fig_tenure, width="stretch")
+    st.plotly_chart(style_chart(fig_tenure, 280), width="stretch")
     med_tenure = tenure["tenure_months"].median()
     st.caption(f"Median tenure: **{med_tenure:.0f} months**. Employees in the 6-18 month band carry the highest voluntary exit risk.")
 
 # ── TAB 2 ────────────────────────────────────────────────────────────────────
 with tab2:
-    st.subheader("Headcount vs Budget — Current Month")
+    st.markdown('<div class="section-header">Headcount vs Budget — Current Month</div>', unsafe_allow_html=True)
     st.caption("Departments exceeding ±5% variance are flagged.")
     # Build BvA using vectorized pandas instead of nested loops
     bva_rows = []
@@ -196,11 +365,20 @@ with tab2:
     st.dataframe(latest.style.apply(hl, axis=1), width="stretch", hide_index=True)
     f = latest["Status"].str.contains("🔴").sum()
     if f:
-        st.warning(f"⚠️ {f} department(s) exceed 5% variance threshold.")
+        st.markdown(f"""
+        <div style="background:#fff8f0;border-left:4px solid #F5A623;border-radius:6px;
+        padding:12px 16px;font-size:14px;color:#7d4e00;font-weight:500;margin:12px 0;">
+        ⚠️ &nbsp; {f} department(s) exceed the ±5% headcount variance threshold this month.
+        Review staffing levels before next budget cycle.
+        </div>""", unsafe_allow_html=True)
     else:
-        st.success("✅ All departments within threshold.")
+        st.markdown("""
+        <div style="background:#f0faf4;border-left:4px solid #27AE60;border-radius:6px;
+        padding:12px 16px;font-size:14px;color:#1a6b3a;font-weight:500;margin:12px 0;">
+        ✅ &nbsp; All departments are within the ±5% headcount variance threshold.
+        </div>""", unsafe_allow_html=True)
 
-    st.subheader("BvA Trend")
+    st.markdown('<div class="section-header">BvA Trend</div>', unsafe_allow_html=True)
     dept_sel = st.selectbox("Department", sel_depts)
     td = bva[bva["department"] == dept_sel].copy()
     td["Month_dt"] = pd.to_datetime(td["Month"])
@@ -209,14 +387,14 @@ with tab2:
                                 name="Actual", line=dict(color="#2E5FA3", width=2)))
     figbva.add_trace(go.Scatter(x=td["Month_dt"], y=td["Budget HC"],
                                 name="Budget", line=dict(color="#E05C4B", width=2, dash="dash")))
-    figbva.update_layout(height=320, margin=dict(t=10, b=10), yaxis_title="Headcount")
-    st.plotly_chart(figbva, width="stretch")
+    figbva.update_layout(yaxis_title="Headcount")
+    st.plotly_chart(style_chart(figbva, 320), width="stretch")
 
 # ── TAB 3 ────────────────────────────────────────────────────────────────────
 with tab3:
     l, r = st.columns(2)
     with l:
-        st.subheader("Onboarding Completion by Department")
+        st.markdown('<div class="section-header">Onboarding Completion by Department</div>', unsafe_allow_html=True)
         ob = active.groupby("department").agg(
             done=("onboarding_complete", "sum"),
             total=("onboarding_complete", "count")).reset_index()
@@ -225,31 +403,29 @@ with tab3:
                       color="Rate", color_continuous_scale=["#E05C4B","#F5A623","#27AE60"],
                       range_x=[0, 100], labels={"department": "", "Rate": "Completion %"})
         fig5.add_vline(x=90, line_dash="dash", line_color="gray", annotation_text="Target 90%")
-        fig5.update_layout(height=300, margin=dict(t=10, b=10), coloraxis_showscale=False)
-        st.plotly_chart(fig5, width="stretch")
+        fig5.update_layout(coloraxis_showscale=False)
+        st.plotly_chart(style_chart(fig5, 300), width="stretch")
 
     with r:
-        st.subheader("Avg Time to Hire (Last 12 Months)")
+        st.markdown('<div class="section-header">Avg Time to Hire (Last 12 Months)</div>', unsafe_allow_html=True)
         tth = recent_hires.groupby("department")["time_to_hire_days"].mean().reset_index()
         tth.columns = ["department", "Avg Days"]
         fig6 = px.bar(tth.sort_values("Avg Days"), x="Avg Days", y="department", orientation="h",
                       color_discrete_sequence=["#6C63FF"], labels={"department": ""})
         fig6.add_vline(x=30, line_dash="dash", line_color="green", annotation_text="Target: 30d")
-        fig6.update_layout(height=300, margin=dict(t=10, b=10))
-        st.plotly_chart(fig6, width="stretch")
+        st.plotly_chart(style_chart(fig6, 300), width="stretch")
 
-    st.subheader("New Hire Trend (Monthly)")
+    st.markdown('<div class="section-header">New Hire Trend (Monthly)</div>', unsafe_allow_html=True)
     nh = []
     for m in pd.date_range("2022-01-01", report_dt, freq="MS"):
         me = m + pd.offsets.MonthEnd(0)
         nh.append({"Month": m, "New Hires": len(df[(df["hire_date"] >= m) & (df["hire_date"] <= me)])})
     fig7 = px.bar(pd.DataFrame(nh), x="Month", y="New Hires",
                   color_discrete_sequence=["#27AE60"])
-    fig7.update_layout(height=260, margin=dict(t=10, b=10))
-    st.plotly_chart(fig7, width="stretch")
+    st.plotly_chart(style_chart(fig7, 260), width="stretch")
 
     st.markdown("---")
-    st.subheader("💰 Compensation Distribution by Department")
+    st.markdown('<div class="section-header">💰 Compensation Distribution by Department</div>', unsafe_allow_html=True)
     col_sal1, col_sal2 = st.columns(2)
 
     with col_sal1:
@@ -257,8 +433,7 @@ with tab3:
                          color_discrete_sequence=["#2E5FA3"],
                          labels={"department": "", "gross_salary_eur": "Gross Salary (EUR)"},
                          title="Salary Range by Department")
-        fig_sal.update_layout(height=340, margin=dict(t=40, b=10))
-        st.plotly_chart(fig_sal, width="stretch")
+        st.plotly_chart(style_chart(fig_sal, 340).update_layout(margin=dict(t=40)), width="stretch")
 
     with col_sal2:
         fig_tenure_sal = px.scatter(active,
@@ -269,12 +444,11 @@ with tab3:
                                     labels={"x": "Tenure (years)", "gross_salary_eur": "Gross Salary (EUR)"},
                                     title="Salary vs Tenure",
                                     hover_data=["role", "location"])
-        fig_tenure_sal.update_layout(height=340, margin=dict(t=40, b=10))
-        st.plotly_chart(fig_tenure_sal, width="stretch")
+        st.plotly_chart(style_chart(fig_tenure_sal, 340).update_layout(margin=dict(t=40)), width="stretch")
 
 # ── FLIGHT RISK ──────────────────────────────────────────────────────────────
 with tab_risk:
-    st.subheader("⚠️ Employee Flight Risk Scoring")
+    st.markdown('<div class="section-header">⚠️ Employee Flight Risk Scoring</div>', unsafe_allow_html=True)
     st.caption("Rule-based risk model. Flags employees with combined indicators of early departure.")
 
     # Score each active employee
@@ -320,26 +494,24 @@ with tab_risk:
     # Risk distribution by department
     col_a, col_b = st.columns(2)
     with col_a:
-        st.subheader("Risk Distribution by Department")
+        st.markdown('<div class="section-header">Risk Distribution by Department</div>', unsafe_allow_html=True)
         risk_dept = risk.groupby(["department", "Risk Level"], observed=True).size().reset_index(name="Count")
         fig_risk = px.bar(risk_dept, x="department", y="Count", color="Risk Level",
                           barmode="stack",
                           color_discrete_map={"🔴 High": "#E05C4B", "🟡 Medium": "#F5A623", "🟢 Low": "#27AE60"},
                           labels={"department": ""})
-        fig_risk.update_layout(height=320, margin=dict(t=10, b=10))
-        st.plotly_chart(fig_risk, width="stretch")
+        st.plotly_chart(style_chart(fig_risk, 320), width="stretch")
 
     with col_b:
-        st.subheader("Risk Score vs Tenure")
+        st.markdown('<div class="section-header">Risk Score vs Tenure</div>', unsafe_allow_html=True)
         fig_scatter = px.scatter(risk, x="Tenure (months)", y="score",
                                  color="Risk Level",
                                  color_discrete_map={"🔴 High": "#E05C4B", "🟡 Medium": "#F5A623", "🟢 Low": "#27AE60"},
                                  hover_data=["department", "role"],
                                  labels={"score": "Risk Score"})
-        fig_scatter.update_layout(height=320, margin=dict(t=10, b=10))
-        st.plotly_chart(fig_scatter, width="stretch")
+        st.plotly_chart(style_chart(fig_scatter, 320), width="stretch")
 
-    st.subheader("High Risk Employee List")
+    st.markdown('<div class="section-header">High Risk Employee List</div>', unsafe_allow_html=True)
     high_risk = risk[risk["Risk Level"] == "🔴 High"][[
         "employee_id", "department", "role", "location",
         "Tenure (months)", "onboarding_complete", "score", "Risk Level"
@@ -353,15 +525,14 @@ with tab_risk:
 with tab4:
     l, r = st.columns(2)
     with l:
-        st.subheader("Headcount by Location")
+        st.markdown('<div class="section-header">Headcount by Location</div>', unsafe_allow_html=True)
         lh = active.groupby("location").size().reset_index(name="HC")
         fig8 = px.bar(lh.sort_values("HC", ascending=False), x="location", y="HC",
                       color_discrete_sequence=["#2E5FA3"], labels={"location": "", "HC": "Headcount"})
-        fig8.update_layout(height=300, margin=dict(t=10, b=10))
-        st.plotly_chart(fig8, width="stretch")
+        st.plotly_chart(style_chart(fig8, 300), width="stretch")
 
     with r:
-        st.subheader("Attrition Rate by Location (12m)")
+        st.markdown('<div class="section-header">Attrition Rate by Location (12m)</div>', unsafe_allow_html=True)
         la = []
         for loc in sel_locs:
             ex = len(df[(df["location"] == loc) &
@@ -372,20 +543,18 @@ with tab4:
             la.append({"Location": loc, "Attrition %": (ex / max(tot, 1)) * 100})
         fig9 = px.bar(pd.DataFrame(la).sort_values("Attrition %", ascending=False),
                       x="Location", y="Attrition %", color_discrete_sequence=["#E05C4B"])
-        fig9.update_layout(height=300, margin=dict(t=10, b=10))
-        st.plotly_chart(fig9, width="stretch")
+        st.plotly_chart(style_chart(fig9, 300), width="stretch")
 
-    st.subheader("Department Breakdown by Location")
+    st.markdown('<div class="section-header">Department Breakdown by Location</div>', unsafe_allow_html=True)
     dl = active.groupby(["location", "department"]).size().reset_index(name="Count")
     fig10 = px.bar(dl, x="location", y="Count", color="department", barmode="stack",
                    color_discrete_sequence=px.colors.qualitative.Set2,
                    labels={"location": "", "Count": "Headcount"})
-    fig10.update_layout(height=340, margin=dict(t=10, b=10))
-    st.plotly_chart(fig10, width="stretch")
+    st.plotly_chart(style_chart(fig10, 340), width="stretch")
 
 # ── TAB 5 ────────────────────────────────────────────────────────────────────
 with tab5:
-    st.subheader("📊 Export Excel Report")
+    st.markdown('<div class="section-header">📊 Export Excel Report</div>', unsafe_allow_html=True)
 
     def build_excel():
         buf = io.BytesIO()
@@ -415,7 +584,7 @@ with tab5:
                        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
 
     st.divider()
-    st.subheader("🤖 AI-Generated People Insights")
+    st.markdown('<div class="section-header">🤖 AI-Generated People Insights</div>', unsafe_allow_html=True)
     st.caption("Uses OpenAI API to generate 3 actionable insights from current workforce data.")
     api_key = st.text_input("OpenAI API Key", type="password", placeholder="sk-...")
     if st.button("Generate Insights", disabled=not api_key):
@@ -444,3 +613,13 @@ with tab5:
             st.error("Run: pip install openai")
         except Exception as e:
             st.error(str(e))
+
+st.markdown("""
+<div style="margin-top:48px;padding-top:20px;border-top:1px solid #e8ecf0;
+text-align:center;font-size:12px;color:#a0aab4;">
+    HR People Analytics Platform &nbsp;·&nbsp; Baltic Region &nbsp;·&nbsp;
+    Built with Python, Streamlit, and Plotly &nbsp;·&nbsp;
+    <a href="https://github.com/RidhanPar/hr-people-analytics-platform"
+    style="color:#2E5FA3;text-decoration:none;">GitHub</a>
+</div>
+""", unsafe_allow_html=True)
